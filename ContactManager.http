@@ -1,0 +1,40 @@
+@host = https://localhost:7065
+
+### Create contact
+POST {{host}}/api/contacts
+Content-Type: application/json
+
+{
+  "name": "Maria da Silva",
+  "birthDate": "1990-05-15",
+  "gender": "Female"
+}
+
+### List active contacts
+GET {{host}}/api/contacts
+Accept: application/json
+
+### Replace the id before running the requests below
+@contactId = 00000000-0000-0000-0000-000000000000
+
+### Get active contact
+GET {{host}}/api/contacts/{{contactId}}
+
+### Update active contact
+PUT {{host}}/api/contacts/{{contactId}}
+Content-Type: application/json
+
+{
+  "name": "Maria Oliveira",
+  "birthDate": "1990-05-15",
+  "gender": "Female"
+}
+
+### Deactivate
+PATCH {{host}}/api/contacts/{{contactId}}/deactivate
+
+### Activate
+PATCH {{host}}/api/contacts/{{contactId}}/activate
+
+### Delete
+DELETE {{host}}/api/contacts/{{contactId}}
